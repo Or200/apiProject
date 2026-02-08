@@ -1,16 +1,20 @@
 const url =
-  "https://gnews.io/api/v4/top-headlines?category=general&lang=he&country=il&max=10&apikey=86f2dd531eda047acc1ca3a67a53caec";
+  "https://gnews.io/api/v4/top-headlines?category=general&lang=he&country=il&max=10&apikey=a1bea34795fc287b552c1e060c632210";
 
 async function getNews() {
+  const mainElement = document.getElementById("main");
+
   const res = await fetch(url);
   const data = await res.json();
-  
-  data.articles.forEach(news => {
+
+  mainElement.innerHTML = "";
+
+  data.articles.forEach((news) => {
     console.log(data.articles.length);
-    
+
     console.log(news);
-    
-      document.getElementById("main").innerHTML += ```
+
+    mainElement.innerHTML += `
       
       <div class="card">
       <div class="details">
@@ -25,9 +29,17 @@ async function getNews() {
       </p>
     </div>
 
-      ```
+      `;
   });
-
 }
 
-getNews()
+async function displayPage() {
+  document.getElementById("");
+}
+
+// function changeColor() {
+//   document.getElementById("card1").classList.add("aaa");
+//   console.log(1111);
+// }
+
+getNews();
