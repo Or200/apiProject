@@ -1,22 +1,21 @@
 const url =
-  "https://gnews.io/api/v4/top-headlines?category=general&lang=he&country=il&max=10&apikey=a1bea34795fc287b552c1e060c632210";
+  "https://gnews.io/api/v4/top-headlines?category=general&lang=he&country=il&max=10&apikey=f1ba5fa2559aeb874687105308018027";
 
 async function getNews() {
   const mainElement = document.getElementById("main");
 
-  const res = await fetch(url);
-  const data = await res.json();
+  // const res = await fetch(url);
+  // const data = await res.json();
+
+  // localStorage.setItem("my-data", JSON.stringify(data))
+  let data = JSON.parse(localStorage.getItem("my-data"))
 
   mainElement.innerHTML = "";
 
   data.articles.forEach((news) => {
-    console.log(data.articles.length);
-
-    console.log(news);
-
     mainElement.innerHTML += `
       
-      <div class="card">
+      <div class="card" onclick="displayPage(this)" id="${news.id}">
       <div class="details">
         <img class="detailsImg" src="${news.image}" alt="cat" />
         <div>
@@ -25,21 +24,33 @@ async function getNews() {
           <h1 id="detailsTitle">${news.title}</h1>
         </div>
       </div>
-      <p id="contant">${news.description}
+      <p id="description">${news.description}
       </p>
+     
     </div>
-
       `;
   });
 }
 
-async function displayPage() {
-  document.getElementById("");
-}
+const oneNew = document.getElementById('oneNews')
 
-// function changeColor() {
-//   document.getElementById("card1").classList.add("aaa");
-//   console.log(1111);
-// }
+async function displayPage(item) {
+  
+  let data = JSON.parse(localStorage.getItem("my-data"))
+  data.articles.forEach(element => {
+   
+    
+    if(element.id === item.id) {
+      main.style.display = "none"
+      console.log(element);
+      
+
+
+      oneNew.innerHTML = JSON.parse(element)
+    }
+  });
+  
+
+}
 
 getNews();
