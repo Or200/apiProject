@@ -1,34 +1,67 @@
-*{
-    margin: 0;
-    padding: 0;
+* {
+  margin: 0;
+  padding: 0;
 }
 
-nav{
-    display: flex;
+nav {
+  display: flex;
+  justify-content: space-around;
+  margin: 1em;
+ 
+}
+
+.divSpace {
+    width: 50%;
+  display: flex;
+  justify-content: space-between;
+  /* margin: 1em; */
 }
 
 .details img {
-    height: 80px;
-    width: 80px;
+  height: 7.5em;
+  width: 7.5em;
 }
 
-.card{
-    height: 30%;
-    width: 20%;
-    display: flex;
-    flex-direction: column;
-    border: 2px solid gray;
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid gray;
+  padding: 0.9em;
 }
 
-.details{
-    display: flex;
+.details {
+  display: flex;
 }
 
-main{
-    display: flex;
-    flex-wrap: wrap;
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1700px;
+  margin: 0 auto;
 }
 
-.aaa{
-    background-color: yellow;
+.newsPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid gray;
+  padding: 0.9em;
+  width: 100em;
+  gap: 2em;
+  margin-top: 2em;
 }
+
+.newsPage img {
+  height: 17em;
+  width: 45em;
+}
+
+#oneNews {
+  display: flex;
+  justify-content: center;
+}
+
+.card:hover{
+transform: translateY(-1em);}

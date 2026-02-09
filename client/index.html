@@ -10,16 +10,17 @@
   <body>
     <nav>
       <div>
-        <a href="">News</a>
+        <a href="#">News</a>
       </div>
-      <div>
-        <a href="">Home</a>
-        <a href="">Create Story</a>
+      <div class="divSpace">
+
+        <a onclick="window.location.reload()">Home</a>
+        <a onclick="createStory()">Create Story</a>
       </div>
     </nav>
-  
-    <main id="main" >
-      <div class="card" id="card1">
+
+    <main id="main">
+      <!-- <div class="card" id="card1">
       <div class="details">
         <img class="detailsImg" src="" alt="cat" />
         <div>
@@ -28,10 +29,29 @@
         </div>
       </div>
       <p id="contant">${news.description}</p>
-    </div>
-  </main>
+    </div> -->
 
-  <div id="oneNews"></div>
-    
+    <div class="create-story-container">
+            <h2>Create a new article</h2>
+            <form id="news-form">
+                <input type="text" id="other" placeholder="other" value="other" required>
+                <input type="text" id="title" placeholder="title" value="blablsbla" required>
+                <textarea id="description" placeholder="Short description" ></textarea>
+                <label>Upload a photo:</label>
+                <input type="file" id="image-file" accept="image/*">
+                </form>
+                <button onclick="fetchNews()">Publish</button>
+        </div>
+
+    </main>
+
+    <div id="oneNews">
+      <!-- <div class="newsPage">
+      <h1>aaaaaaaaaaaaaaaaaaaa</h1>
+      <img src="https://www.lametayel.co.il/limages/df1ca5cc7a0f1024376fc86f17f38736.jpeg" alt="">
+      <p>cccccccccccc</p>
+      <p>dddddddddddd</p>
+    </div> -->
+    </div>
   </body>
 </html>
